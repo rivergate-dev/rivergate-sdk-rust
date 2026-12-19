@@ -1,0 +1,25 @@
+[package]
+name = "rivergate-sdk"
+version = "0.1.0"
+authors = ["Rivergate SDK Maintainers"]
+description = "Public REST contract for Rivergate. The API is versioned under /api/v1. Secret values are returned only by explicit value routes and secret reads fail closed unless the corresponding durable audit event commits."
+license = "Apache-2.0"
+repository = "https://github.com/rivergate-dev/rivergate-sdk-rust"
+edition = "2021"
+
+[dependencies]
+serde = { version = "^1.0", features = ["derive"] }
+serde_with = { version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "^1.0"
+serde_repr = "^0.1"
+url = "^2.5"
+chrono = { version = "^0.4",  features = ["serde"] }
+percent-encoding = "^2.3"
+tokio = { version = "^1.46.0", features = ["fs"] }
+tokio-util = { version = "^0.7", features = ["codec"] }
+reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "stream", "query", "form"] }
+
+[features]
+default = ["rustls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]

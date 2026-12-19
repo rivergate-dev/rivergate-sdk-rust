@@ -1,0 +1,6 @@
+{
+  "packageName": "rivergate-sdk",
+  "packageVersion": "0.1.0",
+  "library": "reqwest",
+  "supportAsync": true
+}
